@@ -7,20 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=202611282027">
+<link rel="stylesheet" href="style.css?v=202611282037">
 </head>
 <body>
 <div class="app">
-  <aside class="panel">
-    <header class="brand">
-      <div class="brand-row">
-        <h1 data-i18n="title">Adventné kartičky</h1>
-        <div class="seg lang" role="radiogroup" aria-label="Jazyk" data-i18n-aria="jazyk">
-          <input type="radio" form="form" name="jazyk" id="jazyk-sk" value="sk" checked><label for="jazyk-sk" title="Slovenčina">SK</label>
-          <input type="radio" form="form" name="jazyk" id="jazyk-en" value="en"><label for="jazyk-en" title="English">EN</label>
-        </div>
-      </div>
-      <p data-i18n="sub">Nastav, pre koho sú, a vytlač si ich.</p>
+  <aside class="panel" id="panel" aria-labelledby="panelNadpis">
+    <header class="panel-head">
+      <h2 id="panelNadpis" data-i18n="dalsie">Ďalšie nastavenia</h2>
+      <button type="button" class="x-close" id="zavriNastavenia" aria-label="Zavrieť nastavenia" data-i18n-aria="zavriNast">×</button>
     </header>
 
     <form id="form" autocomplete="off">
@@ -163,12 +157,47 @@
     </form>
 
     <div class="actions">
-      <button type="button" id="zamiesat" class="btn" data-i18n="zamiesat">Zamiešať úlohy</button>
-      <button type="button" id="tlacit" class="btn primary" data-i18n="tlacit">Tlačiť</button>
+      <button type="button" id="hotovo" class="btn primary" data-i18n="hotovo">Hotovo</button>
     </div>
   </aside>
 
   <main class="preview">
+    <header class="top">
+      <div class="top-brand">
+        <h1 data-i18n="title">Adventné kartičky</h1>
+        <div class="seg lang" role="radiogroup" aria-label="Jazyk" data-i18n-aria="jazyk">
+          <input type="radio" form="form" name="jazyk" id="jazyk-sk" value="sk" checked><label for="jazyk-sk" title="Slovenčina">SK</label>
+          <input type="radio" form="form" name="jazyk" id="jazyk-en" value="en"><label for="jazyk-en" title="English">EN</label>
+        </div>
+      </div>
+      <p class="top-sub" data-i18n="sub">Na každý deň adventu jedna úloha pre dieťa. Vyplň tri veci a vytlač.</p>
+      <div class="quick">
+        <div class="q q-meno">
+          <label for="qMeno" data-i18n="qMeno">Meno dieťaťa</label>
+          <input type="text" id="qMeno" autocomplete="off" data-i18n-ph="qMeno" placeholder="napr. Emka">
+        </div>
+        <div class="q">
+          <span class="label" id="qVekL" data-i18n="qVek">Vek</span>
+          <div class="seg" role="radiogroup" aria-labelledby="qVekL">
+            <input type="radio" name="qVek" id="qVek-m" value="m"><label for="qVek-m">3–5</label>
+            <input type="radio" name="qVek" id="qVek-s" value="s" checked><label for="qVek-s">6–8</label>
+            <input type="radio" name="qVek" id="qVek-v" value="v"><label for="qVek-v">9–12</label>
+          </div>
+        </div>
+        <div class="q">
+          <span class="label" id="qTlacL" data-i18n="tlaciaren">Tlačiareň</span>
+          <div class="seg" role="radiogroup" aria-labelledby="qTlacL">
+            <input type="radio" name="qTlac" id="qTlac-farba" value="farba" checked><label for="qTlac-farba" data-i18n="farebna">Farebná</label>
+            <input type="radio" name="qTlac" id="qTlac-cb" value="cb"><label for="qTlac-cb" data-i18n="cb">Čiernobiela</label>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="otvorNastavenia" class="btn" aria-controls="panel" aria-expanded="false" data-i18n="dalsie">Ďalšie nastavenia</button>
+        <button type="button" id="zamiesat" class="btn" data-i18n="zamiesat">Zamiešať úlohy</button>
+        <button type="button" id="tlacit" class="btn primary" data-i18n="tlacit">Tlačiť</button>
+      </div>
+    </header>
     <div id="info" class="info" aria-live="polite"></div>
     <div id="stats" class="stats"></div>
     <div id="sheets" class="sheets"></div>
@@ -184,10 +213,10 @@
     <button type="button" class="btn small primary" id="lupaZavri" data-i18n="zavriet" autofocus>Zavrieť</button>
   </div>
 </dialog>
-<script src="data.js?v=202611282027"></script>
-<script src="data-en.js?v=202611282027"></script>
-<script src="i18n.js?v=202611282027"></script>
-<script src="art.js?v=202611282027"></script>
-<script src="app.js?v=202611282027"></script>
+<script src="data.js?v=202611282037"></script>
+<script src="data-en.js?v=202611282037"></script>
+<script src="i18n.js?v=202611282037"></script>
+<script src="art.js?v=202611282037"></script>
+<script src="app.js?v=202611282037"></script>
 </body>
 </html>

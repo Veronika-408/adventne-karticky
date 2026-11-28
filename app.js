@@ -523,8 +523,26 @@ function generuj() {
     + ` · ${t.kodSady} <b class="code">${kod}</b>`
     + ` · <span class="hint">${t.hint}</span>`
     + (upravene ? ` · <button type="button" class="link" id="zrusUpravy">${t.zrus(upravene)}</button>` : '');
+  synchronizujRychle();
   prisposobZoom();
   uloz();
+}
+
+/* Tri rýchle otázky hore zrkadlia prvé dieťa a tlačiareň vo formulári */
+function synchronizujRychle() {
+  const meno = $('#meno-0'), vek = $('#vek-0');
+  if (meno && document.activeElement !== $('#qMeno')) $('#qMeno').value = meno.value;
+  if (vek) { const r = $(`#qVek-${vek.value}`); if (r) r.checked = true; }
+  const tlac = $('#form').tlac.value;
+  const t = $(`#qTlac-${tlac}`); if (t) t.checked = true;
+}
+
+function nastaveniaOtvorene(otvor) {
+  document.body.classList.toggle('nastavenia-otvorene', otvor);
+  $('#otvorNastavenia').setAttribute('aria-expanded', String(otvor));
+  prisposobZoom();
+  if (otvor) $('#panel').querySelector('summary, input, select, button')?.focus();
+  else $('#otvorNastavenia').focus();
 }
 
 function prisposobZoom() {
@@ -590,6 +608,15 @@ function init() {
     stav = { seed: s, vymeny: {}, upravy: {}, zamky: {} }; generuj();
   });
   $('#tlacit').addEventListener('click', () => window.print());
+  // rýchle otázky
+  $('#qMeno').addEventListener('input', e => { $('#meno-0').value = e.target.value; generuj(); });
+  document.querySelectorAll('input[name=qVek]').forEach(el => el.addEventListener('change', () => { $('#vek-0').value = el.value; generuj(); }));
+  document.querySelectorAll('input[name=qTlac]').forEach(el => el.addEventListener('change', () => { $(`#tlac-${el.value}`).checked = true; generuj(); }));
+  // ďalšie nastavenia
+  $('#otvorNastavenia').addEventListener('click', () => nastaveniaOtvorene(!document.body.classList.contains('nastavenia-otvorene')));
+  $('#zavriNastavenia').addEventListener('click', () => nastaveniaOtvorene(false));
+  $('#hotovo').addEventListener('click', () => nastaveniaOtvorene(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('nastavenia-otvorene') && !$('#lupa').open) nastaveniaOtvorene(false); });
   $('#tlacTest').addEventListener('click', () => {
     $('#testSheet').innerHTML = skusobnaStrana();
     document.body.classList.add('tlac-test');

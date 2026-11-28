@@ -4,7 +4,13 @@
 
 const UI_EN = {
   title: 'Advent cards',
-  sub: 'Choose who they are for, then print them.',
+  sub: 'One task for every day of Advent. Fill in three things and print.',
+  qMeno: 'Child’s name',
+  qVek: 'Age',
+  dalsie: 'More settings',
+  hotovo: 'Done',
+  'ph.qMeno': 'e.g. Emma',
+  'aria.zavriNast': 'Close settings',
   deti: 'Children',
   pridaj: '+ Add a sibling',
   spolocne: 'Same tasks for all children',
