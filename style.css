@@ -106,6 +106,9 @@ body:not(.viac-deti) .only-viac, body:not(.podpis-vlastny) .only-vlastny { displ
 .lupa::backdrop { background: rgba(20, 30, 26, .55); }
 .lupa-obsah { display: grid; place-items: center; margin-bottom: 12px; }
 .lupa-sheet { padding: 0 !important; display: block !important; box-shadow: none !important; zoom: 1.8; background: #fff; }
+.lupa-akcie { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.lupa-akcie .btn { flex: 1 1 auto; }
+.lupa-akcie .btn.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 .lupa-sheet .card { height: 100%; }
 .info { color: var(--muted); margin: 0 auto 16px; max-width: 210mm; }
 .sheets { display: flex; flex-direction: column; align-items: center; gap: 24px; zoom: var(--zoom, 1); }
@@ -307,7 +310,11 @@ body:not(.viac-deti) .only-viac, body:not(.podpis-vlastny) .only-vlastny { displ
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
-@media (hover: none) { .tools { opacity: 1; } }
+/* dotykové zariadenia: tlačidlá nie sú na kartičke, ťuknutie otvorí zväčšenú kartičku s tlačidlami pod ňou */
+@media (hover: none) {
+  .tools { display: none !important; }
+  .card[data-k] { cursor: pointer; }
+}
 @media (max-width: 860px) {
   .app { grid-template-columns: 1fr; }
   .panel { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line);

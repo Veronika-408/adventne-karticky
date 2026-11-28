@@ -42,6 +42,7 @@ function tvar(text, pohlavie) {
     return f.startsWith(m) ? `${m}(${f.slice(m.length)})` : `${m}/${f}`;
   });
 }
+const jeDotyk = () => matchMedia('(hover: none)').matches;
 const pohyblive = u => u && !u.d && (typeof u.id === 'number' || String(u.id).startsWith('v'));
 function doVianoc(d) {
   const dni = Math.round((new Date(d.getFullYear(), 11, 24, 12) - d) / 864e5);
@@ -305,8 +306,8 @@ function karta(den, sada, n) {
       <span class="date">${kratkyDatum(d)}<small>${t.dni[d.getDay()]}</small>${n.odpocet ? `<small class="cd">${doVianoc(d)}</small>` : ''}</span>
       ${znacky.length ? `<span class="badges">${znacky.join('')}</span>` : ''}</div>
     <div class="body">
-      <div class="title" contenteditable="true" spellcheck="false" data-f="t" data-o="${esc(povNadpis)}">${esc(nadpis)}</div>
-      <div class="text" contenteditable="true" spellcheck="false" data-f="x" data-o="${esc(povText)}">${esc(text)}</div>
+      <div class="title" contenteditable="${jeDotyk() ? 'false' : 'true'}" spellcheck="false" data-f="t" data-o="${esc(povNadpis)}">${esc(nadpis)}</div>
+      <div class="text" contenteditable="${jeDotyk() ? 'false' : 'true'}" spellcheck="false" data-f="x" data-o="${esc(povText)}">${esc(text)}</div>
       ${hviezdy}${navyse}
     </div>
     <div class="art">${u ? kresba(u.i || kat(u).ikona, n.tlac) : ''}${cb && u ? `<span class="color-me">${t.vymalujMa}</span>` : ''}${n.splnene ? `<span class="done">${t.splnene}</span>` : ''}</div>
@@ -600,26 +601,29 @@ function init() {
   $('#importSubor').addEventListener('change', e => { if (e.target.files[0]) importuj(e.target.files[0]); e.target.value = ''; });
 
   const sheets = $('#sheets');
-  sheets.addEventListener('click', e => {
-    const b = e.target.closest('[data-vymen]');
-    if (b) { const [k, i] = b.dataset.vymen.split(':').map(Number); vymen(k, i); return; }
-    const l = e.target.closest('[data-lupa]');
-    if (l) {
-      const card = l.closest('.card');
-      const sheet = card.closest('.sheet');
-      const klon = card.cloneNode(true);
-      klon.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
-      klon.querySelector('.tools')?.remove();
-      $('#lupaObsah').className = `lupa-obsah ${sheets.className} `;
-      $('#lupaObsah').innerHTML = `<div class="${sheet.className} lupa-sheet" style="width:${card.offsetWidth}px;height:${card.offsetHeight}px">${klon.outerHTML}</div>`;
-      $('#lupa').showModal();
-    }
-  });
-  // zámok
-  sheets.addEventListener('click', e => {
-    const z = e.target.closest('[data-zamok]');
-    if (!z) return;
-    const kl = z.dataset.zamok;
+  // zväčšená kartička s tlačidlami pod ňou (na mobile sa otvorí ťuknutím na kartičku)
+  let lupaKluc = null;
+  function otvorLupu(kl) {
+    const [k, i] = kl.split(':');
+    const card = sheets.querySelector(`.card[data-k="${k}"][data-i="${i}"]`);
+    if (!card) { if ($('#lupa').open) $('#lupa').close(); return; }
+    lupaKluc = kl;
+    const sheet = card.closest('.sheet');
+    const klon = card.cloneNode(true);
+    klon.querySelectorAll('.tools, .lock-mark').forEach(el => el.remove());
+    klon.querySelectorAll('[data-f]').forEach(el => el.setAttribute('contenteditable', 'true'));
+    const w = card.offsetWidth, h = card.offsetHeight;
+    const mierka = Math.max(0.5, Math.min(1.8, (innerWidth - 72) / w, (innerHeight - 190) / h));
+    $('#lupaObsah').className = `lupa-obsah ${sheets.className}`;
+    $('#lupaObsah').innerHTML = `<div class="${sheet.className} lupa-sheet" style="width:${w}px;height:${h}px;zoom:${mierka.toFixed(3)}">${klon.outerHTML}</div>`;
+    const zamknuta = !!stav.zamky[kl];
+    $('#lupaIna').textContent = T().ina;
+    $('#lupaZamok').textContent = zamknuta ? T().zamknuta : T().zamknut;
+    $('#lupaZamok').classList.toggle('on', zamknuta);
+    $('#lupaZamok').setAttribute('aria-pressed', String(zamknuta));
+    if (!$('#lupa').open) $('#lupa').showModal();
+  }
+  function prepniZamok(kl) {
     const [k, i] = kl.split(':').map(Number);
     if (stav.zamky[kl]) delete stav.zamky[kl];
     else {
@@ -628,7 +632,23 @@ function init() {
       if (pohyblive(u)) stav.vymeny[`${sady[k].kluc}:${i}`] = u.id;
     }
     generuj();
+  }
+  sheets.addEventListener('click', e => {
+    const b = e.target.closest('[data-vymen]');
+    if (b) { const [k, i] = b.dataset.vymen.split(':').map(Number); vymen(k, i); return; }
+    const l = e.target.closest('[data-lupa]');
+    if (l) { const c = l.closest('.card'); otvorLupu(`${c.dataset.k}:${c.dataset.i}`); return; }
+    const z = e.target.closest('[data-zamok]');
+    if (z) { prepniZamok(z.dataset.zamok); return; }
+    const c = e.target.closest('.card[data-k]');
+    if (c && jeDotyk()) otvorLupu(`${c.dataset.k}:${c.dataset.i}`);
   });
+  $('#lupaIna').addEventListener('click', () => {
+    if (!lupaKluc) return;
+    const [k, i] = lupaKluc.split(':').map(Number);
+    vymen(k, i); otvorLupu(lupaKluc);
+  });
+  $('#lupaZamok').addEventListener('click', () => { if (lupaKluc) { prepniZamok(lupaKluc); otvorLupu(lupaKluc); } });
   // presúvanie: potiahni ⇄ na inú kartičku toho istého dieťaťa
   let tahana = null;
   sheets.addEventListener('dragstart', e => {
@@ -671,18 +691,21 @@ function init() {
   });
   $('#lupaZavri').addEventListener('click', () => $('#lupa').close());
   $('#lupa').addEventListener('click', e => { if (e.target.id === 'lupa') $('#lupa').close(); });
-  sheets.addEventListener('focusout', e => {
-    const el = e.target.closest('[data-f]');
-    if (!el) return;
+  // úprava textu priamo na kartičke alebo vo zväčšenej kartičke
+  function ulozUpravu(el, prekresli) {
     const card = el.closest('.card');
     const kluc = `${card.dataset.k}:${card.dataset.i}`;
     const hodnota = el.textContent.trim();
     const u = { ...(stav.upravy[kluc] || {}) };
     if (hodnota === el.dataset.o) delete u[el.dataset.f]; else u[el.dataset.f] = hodnota;
     if (Object.keys(u).length) stav.upravy[kluc] = u; else delete stav.upravy[kluc];
-    uloz();
-  });
-  sheets.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('[data-f]')) { e.preventDefault(); e.target.blur(); } });
+    if (prekresli) generuj(); else uloz();
+  }
+  sheets.addEventListener('focusout', e => { const el = e.target.closest('[data-f]'); if (el) ulozUpravu(el, false); });
+  $('#lupaObsah').addEventListener('focusout', e => { const el = e.target.closest('[data-f]'); if (el) ulozUpravu(el, true); });
+  for (const box of [sheets, $('#lupaObsah')]) {
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('[data-f]')) { e.preventDefault(); e.target.blur(); } });
+  }
   $('#info').addEventListener('click', e => { if (e.target.id === 'zrusUpravy') { stav.vymeny = {}; stav.upravy = {}; stav.zamky = {}; generuj(); } });
   window.addEventListener('resize', prisposobZoom);
   generuj();
