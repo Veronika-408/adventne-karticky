@@ -77,9 +77,8 @@ function riadokDietata(d, k) {
   const opt = (obj, v) => Object.entries(obj).map(([a, b]) => `<option value="${a}"${a === v ? ' selected' : ''}>${b}</option>`).join('');
   const t = T();
   return `<div class="dieta" data-k="${k}">
-    <input type="text" id="meno-${k}" data-p="meno" placeholder="${esc(t.menoPh)}" value="${esc(d.meno || '')}" aria-label="${esc(t.menoAria)}">
+    <select id="pohlavie-${k}" data-p="pohlavie" aria-label="${esc(t.oslAria)}">${opt(t.oslovenie, d.pohlavie === 'm' ? 'm' : 'f')}</select>
     <select id="vek-${k}" data-p="vek" aria-label="${esc(t.vekAria)}">${opt(t.veky, d.vek || 's')}</select>
-    <select id="pohlavie-${k}" data-p="pohlavie" aria-label="${esc(t.oslAria)}">${opt(t.oslovenie, d.pohlavie || 'n')}</select>
     ${k > 0 ? `<button type="button" class="x" data-odober="${k}" aria-label="${esc(t.odober)}">×</button>` : ''}
   </div>`;
 }
@@ -91,7 +90,6 @@ function citajDeti() {
   return [...document.querySelectorAll('#deti .dieta')].map(r => {
     const d = {};
     r.querySelectorAll('[data-p]').forEach(el => { d[el.dataset.p] = el.value; });
-    d.meno = d.meno.trim();
     return d;
   });
 }
@@ -120,7 +118,7 @@ function vyplnFormular(data) {
   }
   if (data.podpis && STARE_PODPISY[data.podpis]) f.podpis.value = STARE_PODPISY[data.podpis];
   // staršie uložené nastavenia mali jedno dieťa priamo vo formulári
-  const deti = data.deti || [{ meno: data.meno || '', vek: data.vek || 's', pohlavie: data.pohlavie || 'n' }];
+  const deti = (data.deti || [{ vek: data.vek || 's', pohlavie: data.pohlavie }]).map(d => ({ vek: d.vek || 's', pohlavie: d.pohlavie === 'm' ? 'm' : 'f' }));
   vykresliDeti(deti);
 }
 function uloz() { try { localStorage.setItem(KLUC, JSON.stringify({ form: citajFormular(), stav })); } catch (e) { /* bez úložiska */ } }
@@ -129,7 +127,7 @@ function nacitaj() { try { return JSON.parse(localStorage.getItem(KLUC)); } catc
 function nastavenia() {
   const d = citajFormular();
   return {
-    deti: d.deti.length ? d.deti : [{ meno: '', vek: 's', pohlavie: 'n' }],
+    deti: d.deti.length ? d.deti : [{ vek: 's', pohlavie: 'f' }],
     spolocne: d.spolocne && d.deti.length > 1,
     zaciatok: d.zaciatok,
     pocet: Math.max(1, Math.min(40, +d.pocet || 24)),
@@ -412,7 +410,7 @@ function stranaPreRodica(sada, n) {
   const zoznam = [...material.entries()].sort((a, b) => a[1] - b[1])
     .map(([vec, d]) => `<li><span class="box"></span>${esc(vec)} <em>${t.do} ${kratkyDatum(d)}</em></li>`).join('');
   return `<section class="sheet parent${dni.length > 20 ? ' dense' : ''}">
-    <h2>${t.plan}${dieta.meno ? ' – ' + esc(dieta.meno) : ''}</h2>
+    <h2>${t.plan}${popisDietata(sada, n) ? ' – ' + esc(popisDietata(sada, n)) : ''}</h2>
     <p class="sub">${t.planSub}</p>
     <table><thead><tr>${t.thead.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${riadky}</tbody></table>
     ${zoznam ? `<h3>${t.coPripravit}</h3><ul class="shop">${zoznam}</ul>` : ''}
@@ -421,12 +419,11 @@ function stranaPreRodica(sada, n) {
 
 function harokStitkov(sada, n) {
   const naStranu = 24;
-  const meno = n.spolocne ? '' : sada.dieta.meno;
   let html = '', strany = 0;
   for (let i = 0; i < sada.dni.length; i += naStranu) {
     html += `<section class="sheet labels">${sada.dni.slice(i, i + naStranu).map(d => {
       const c = farbaKarty(d.uloha, d, n);
-      return `<div class="label-circle" style="--c:${c}"><span class="ln">${d.cislo}</span><span class="ld">${kratkyDatum(d.datum)}${meno ? ' · ' + esc(meno) : ''}</span></div>`;
+      return `<div class="label-circle" style="--c:${c}"><span class="ln">${d.cislo}</span><span class="ld">${kratkyDatum(d.datum)}</span></div>`;
     }).join('')}</section>`;
     strany++;
   }
@@ -452,12 +449,20 @@ function vykresliStatistiku(n) {
       const kk = c === 'vlastne' ? VLASTNA : KATEGORIE[c] || { farba: '#999' };
       return `<span class="lg"><i style="background:${kk.farba}"></i>${esc(nazovKat(c))} ${p}</span>`;
     }).join('');
-    const meno = n.spolocne ? T().spolocnaSada : (sada.dieta.meno || T().sada);
-    return `<div class="stat-row"><div class="stat-head"><b>${esc(meno)}</b>
+    const nazov = popisDietata(sada, n) || T().sada;
+    return `<div class="stat-row"><div class="stat-head"><b>${esc(nazov)}</b>
       <span>${T().statRiadok(Math.round(minuty / 60), vonku, dospely, Math.round(minuty / spolu))}</span></div>
       <div class="bar">${pruh}</div><div class="legend">${legenda}</div></div>`;
   });
   $('#stats').innerHTML = riadky.join('');
+}
+
+/* Namiesto mena: pri viacerých deťoch „Dieťa 2: chlapec, 6 – 8 rokov“ */
+function popisDietata(sada, n) {
+  if (n.spolocne) return T().spolocnaSada;
+  if (n.deti.length < 2) return '';
+  const t = T();
+  return t.dieta(sada.k + 1, t.oslovenie[sada.dieta.pohlavie] || t.oslovenie.f, t.veky[sada.dieta.vek]);
 }
 
 function titulka(sada, n) {
@@ -473,7 +478,6 @@ function titulka(sada, n) {
     <div class="cover-in">
       <p class="cover-kicker">${kratkyDatum(prvy)} – ${kratkyDatum(posledny)} ${posledny.getFullYear()}</p>
       <h2 class="cover-title">${T().kalendarTitul}</h2>
-      ${dieta.meno && !n.spolocne ? `<p class="cover-name">${esc(dieta.meno)}</p>` : ''}
       <div class="cover-art">${kresba('veniec', n.tlac)}</div>
       <p class="cover-text">${T().titulText(dni.length, n.poklad)}</p>
       ${n.podpis ? `<p class="cover-sign">${esc(n.podpis)}</p>` : ''}
@@ -506,8 +510,7 @@ function exportuj() {
   const data = JSON.stringify({ aplikacia: 'adventne-karticky', verzia: 4, form: citajFormular(), stav }, null, 2);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
-  const meno = (citajDeti()[0]?.meno || 'sada').normalize('NFD').replace(/[^\w]+/g, '-').toLowerCase();
-  a.download = `adventne-karticky-${meno}.json`;
+  a.download = 'adventne-karticky.json';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
@@ -588,8 +591,8 @@ function generuj() {
 
 /* Tri rýchle otázky hore zrkadlia prvé dieťa a tlačiareň vo formulári */
 function synchronizujRychle() {
-  const meno = $('#meno-0'), vek = $('#vek-0');
-  if (meno && document.activeElement !== $('#qMeno')) $('#qMeno').value = meno.value;
+  const pohl = $('#pohlavie-0'), vek = $('#vek-0');
+  if (pohl) { const r = $(`#qPohl-${pohl.value === 'm' ? 'm' : 'f'}`); if (r) r.checked = true; }
   if (vek) { const r = $(`#qVek-${vek.value}`); if (r) r.checked = true; }
   const tlac = $('#form').tlac.value;
   const t = $(`#qTlac-${tlac}`); if (t) t.checked = true;
@@ -617,7 +620,7 @@ function init() {
     `<label class="chip"><input type="checkbox" name="kat" value="${k}" checked><span class="dot" style="background:${v.farba}"></span><span data-kat-nazov="${k}">${v.nazov}</span></label>`).join('');
   // jazyk: uložený, inak podľa prehliadača
   $(`#jazyk-${/^(sk|cs)/i.test(navigator.language || '') ? 'sk' : 'en'}`).checked = true;
-  vykresliDeti([{ meno: '', vek: 's', pohlavie: 'n' }]);
+  vykresliDeti([{ vek: 's', pohlavie: 'f' }]);
 
   const ulozene = nacitaj();
   if (ulozene) {
@@ -636,9 +639,9 @@ function init() {
   f.addEventListener('input', e => { if (e.target.matches('input[type=text], input[type=number], textarea') && e.target.id !== 'kodVstup') generuj(); });
   $('#pridajDieta').addEventListener('click', () => {
     const deti = citajDeti();
-    deti.push({ meno: '', vek: deti[deti.length - 1]?.vek || 's', pohlavie: 'n' });
+    deti.push({ vek: deti[deti.length - 1]?.vek || 's', pohlavie: 'f' });
     vykresliDeti(deti); generuj();
-    $(`#meno-${deti.length - 1}`).focus();
+    $(`#pohlavie-${deti.length - 1}`).focus();
   });
   $('#deti').addEventListener('click', e => {
     const b = e.target.closest('[data-odober]');
@@ -667,7 +670,7 @@ function init() {
   });
   $('#tlacit').addEventListener('click', () => window.print());
   // rýchle otázky
-  $('#qMeno').addEventListener('input', e => { $('#meno-0').value = e.target.value; generuj(); });
+  document.querySelectorAll('input[name=qPohl]').forEach(el => el.addEventListener('change', () => { $('#pohlavie-0').value = el.value; generuj(); }));
   document.querySelectorAll('input[name=qVek]').forEach(el => el.addEventListener('change', () => { $('#vek-0').value = el.value; generuj(); }));
   document.querySelectorAll('input[name=qTlac]').forEach(el => el.addEventListener('change', () => { $(`#tlac-${el.value}`).checked = true; generuj(); }));
   // ďalšie nastavenia

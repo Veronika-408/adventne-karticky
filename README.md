@@ -8,7 +8,7 @@ dobrý skutok, tvorenie, pečenie, výlet, tradícia, pesnička alebo hra.
 
 ## Čo vie
 - slovenčina aj angličtina (prepínač SK / EN vpravo hore)
-- úlohy podľa veku (3–5, 6–8, 9–12), správne tvary pre dievča aj chlapca, viac detí naraz
+- úlohy podľa veku (3–5, 6–8, 9–12), bez mena, len dievča alebo chlapec – podľa toho sa upravia tvary slov, viac detí naraz
 - sviatky na správny deň (Barborka, Mikuláš, Lucia, Štedrý deň) a vypočítané adventné nedele
 - výlety a dlhé aktivity cez víkend, krátke úlohy v pracovné dni
 - farebná tlač alebo čiernobiela, pri ktorej sú obrázky omaľovánky

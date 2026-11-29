@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Patrick+Hand&family=Nunito:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=20261129213543">
+<link rel="stylesheet" href="style.css?v=20261129214833">
 </head>
 <body>
 <div class="app">
@@ -126,7 +126,7 @@
           <label class="check"><input type="checkbox" id="zadne" name="zadne"> <span data-i18n="zadne">zadné strany s číslom (obojstranná tlač)</span></label>
           <label class="check"><input type="checkbox" id="prehlad" name="prehlad" checked> <span data-i18n="prehlad">strana pre rodiča: prehľad a nákupný zoznam</span></label>
           <label class="check"><input type="checkbox" id="stitky" name="stitky"> <span data-i18n="stitky">štítky s číslami na vrecúška</span></label>
-          <label class="check"><input type="checkbox" id="titulka" name="titulka"> <span data-i18n="titulka">titulná strana s menom</span></label>
+          <label class="check"><input type="checkbox" id="titulka" name="titulka"> <span data-i18n="titulka">titulná strana</span></label>
           <label for="vyber" data-i18n="vyber">Dotlačiť len kartičky č. <span class="muted">(prázdne = všetky)</span></label>
           <input type="text" id="vyber" name="vyber" data-i18n-ph="vyber" placeholder="napr. 3, 7-9" inputmode="numeric">
           <button type="button" id="tlacTest" class="btn small" data-i18n="tlacTest">Vytlačiť skúšobnú stranu</button>
@@ -172,9 +172,12 @@
       </div>
       <p class="top-sub" data-i18n="sub">Na každý deň adventu jedna úloha pre dieťa. Vyplň tri veci a vytlač.</p>
       <div class="quick">
-        <div class="q q-meno">
-          <label for="qMeno" data-i18n="qMeno">Meno dieťaťa</label>
-          <input type="text" id="qMeno" autocomplete="off" data-i18n-ph="qMeno" placeholder="napr. Emka">
+        <div class="q">
+          <span class="label" id="qPohlL" data-i18n="qPohl">Dieťa</span>
+          <div class="seg" role="radiogroup" aria-labelledby="qPohlL">
+            <input type="radio" name="qPohl" id="qPohl-f" value="f" checked><label for="qPohl-f" data-i18n="qDievca">Dievča</label>
+            <input type="radio" name="qPohl" id="qPohl-m" value="m"><label for="qPohl-m" data-i18n="qChlapec">Chlapec</label>
+          </div>
         </div>
         <div class="q">
           <span class="label" id="qVekL" data-i18n="qVek">Vek</span>
@@ -213,10 +216,10 @@
     <button type="button" class="btn small primary" id="lupaZavri" data-i18n="zavriet" autofocus>Zavrieť</button>
   </div>
 </dialog>
-<script src="data.js?v=20261129213543"></script>
-<script src="data-en.js?v=20261129213543"></script>
-<script src="i18n.js?v=20261129213543"></script>
-<script src="art.js?v=20261129213543"></script>
-<script src="app.js?v=20261129213543"></script>
+<script src="data.js?v=20261129214833"></script>
+<script src="data-en.js?v=20261129214833"></script>
+<script src="i18n.js?v=20261129214833"></script>
+<script src="art.js?v=20261129214833"></script>
+<script src="app.js?v=20261129214833"></script>
 </body>
 </html>

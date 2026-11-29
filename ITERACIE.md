@@ -69,3 +69,5 @@ vyblednutá farebná verzia, nedá sa nič upraviť ani zapamätať.
   vyberie sa príbuzný (sviečka → lampáš, darček → mapa…). Oprava „4.. adventná nedeľa“.
 - List Ježiškovi a Moje želanie padnú len do 7. 12. (pole od/do v data.js).
 - Nová strana prehlad.html: všetky obrázky farebne aj čiernobielo a všetky úlohy za sebou.
+- Meno dieťaťa je preč. Hore sa volí Dievča / Chlapec a podľa toho sa upravia tvary
+  (želal/želala, vďačný/vďačná…). Pri viacerých deťoch sa strany označia „Dieťa 2: chlapec, 6 – 8 rokov“.
