@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prehľad obrázkov a úloh – Adventné kartičky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+  /* Prehľad: hore všetky obrázky (farebne a čiernobielo), pod nimi všetky úlohy za sebou */
+  :root { --ink: #1d3329; --muted: #5b6b64; --line: #d9e0dc; --accent: #b8323a; --bg: #ffffff;
+    --display: 'Baloo 2', 'Nunito', sans-serif; --body: 'Nunito', 'Segoe UI', sans-serif; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--body); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
+  h1 { font: 700 32px/1.1 var(--display); color: var(--accent); margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .sub a { color: var(--accent); }
+  h2 { font: 700 22px/1.2 var(--display); margin: 32px 0 6px; padding-top: 12px; border-top: 2px solid var(--ink); }
+  h2 small { font: 600 14px var(--body); color: var(--muted); margin-left: 8px; }
+  h3 { font: 700 17px/1.2 var(--display); margin: 22px 0 8px; display: flex; align-items: center; gap: 8px; }
+  h3 i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .note { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+
+  /* obrázky */
+  .art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .art { border: 1px solid var(--line); border-radius: 10px; padding: 8px 8px 6px; break-inside: avoid; }
+  .art .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .art svg { width: 100%; height: auto; display: block; }
+  .art b { display: block; text-align: center; font-size: 13px; margin-top: 4px; }
+  .art span { display: block; text-align: center; font-size: 11px; color: var(--muted); }
+
+  /* úlohy */
+  ol.tasks { margin: 0; padding: 0; list-style: none; counter-reset: u var(--start, 0); }
+  ol.tasks li { counter-increment: u; display: grid; grid-template-columns: 34px 44px minmax(0, 1fr); gap: 10px; align-items: start;
+    padding: 8px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  ol.tasks li::before { content: counter(u) "."; font-weight: 800; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  ol.tasks svg { width: 44px; height: 44px; }
+  .t { font-weight: 800; }
+  .x { margin: 1px 0 0; }
+  .x .vek { font-weight: 700; color: var(--muted); font-size: 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .tags span { font-size: 11.5px; font-weight: 700; border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; color: var(--muted); white-space: nowrap; }
+  .tags .d { border-color: var(--accent); color: var(--accent); }
+
+  ul.simple { margin: 0; padding-left: 20px; }
+  ul.simple li { padding: 3px 0; }
+  ul.simple em { color: var(--muted); font-style: normal; }
+
+  @page { size: A4; margin: 12mm; }
+  @media print { .wrap { padding: 0; max-width: none; } .sub a { display: none; } h2 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Prehľad obrázkov a úloh</h1>
+  <p class="sub">Všetko, z čoho sa skladajú adventné kartičky. <a href="./">← späť ku kartičkám</a></p>
+
+  <h2>Obrázky <small id="pocetObr"></small></h2>
+  <p class="note">Vľavo farebná verzia, vpravo čiernobiela na vymaľovanie. V jednej sade má každá kartička iný obrázok.</p>
+  <div id="obrazky" class="art-grid"></div>
+
+  <h2>Úlohy <small id="pocetUloh"></small></h2>
+  <p class="note">Vek: 3–5, 6–8, 9–12. Úlohy s dátumom padnú presne na svoj deň, dlhšie aktivity na víkend.</p>
+  <div id="ulohy"></div>
+
+  <h2>Kartičky, ktoré pridáva program</h2>
+  <ul class="simple" id="specialne"></ul>
+
+  <h2>Hádanky <small id="pocetHad"></small></h2>
+  <p class="note">Pre 6–12 rokov na každej tretej kartičke, odpoveď je vytlačená hore nohami.</p>
+  <ul class="simple" id="hadanky"></ul>
+
+  <h2>Výzvy navyše <small id="pocetVyz"></small></h2>
+  <p class="note">Pre 9–12 rokov na víkendových kartičkách.</p>
+  <ul class="simple" id="vyzvy"></ul>
+</div>
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script>
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const tvar = t => t.replace(/\{([^|}]*)\|([^}]*)\}/g, (_, m, f) => f.startsWith(m) ? `${m}(${f.slice(m.length)})` : `${m}/${f}`);
+  const VEK = { m: '3–5', s: '6–8', v: '9–12' };
+  const datum = md => { const [m, d] = md.split('-').map(Number); return `${d}. ${m}.`; };
+  const NAZVY = {
+    snehuliak: 'snehuliak', svieca: 'sviečka', hviezda: 'hviezda', stromcek: 'stromček', darcek: 'darček', zvoncek: 'zvonček',
+    medovnik: 'medovník', cizma: 'čižma', vlocka: 'vločka', ozdoba: 'ozdoba', hrncek: 'hrnček', srdce: 'srdce', kniha: 'kniha',
+    nota: 'noty', sane: 'sane', veniec: 'adventný veniec', vtacik: 'vtáčik', skriatok: 'škriatok', domcek: 'domček', anjel: 'anjel',
+    vetvicka: 'barborka', mapa: 'mapa pokladu', siska: 'šiška', palicka: 'cukrová palička', rukavica: 'rukavica', ciapka: 'čiapka',
+    lampas: 'lampáš', mesiac: 'mesiac', kapor: 'kapor', jablko: 'jablko', orech: 'orech', cezmina: 'cezmína', list: 'list Ježiškovi',
+  };
+
+  // obrázky
+  const mena = Object.keys(KRESBY);
+  $('#pocetObr').textContent = `${mena.length} kresieb`;
+  $('#obrazky').innerHTML = mena.map(k => `<div class="art"><div class="pair">${kresba(k, 'farba')}${kresba(k, 'cb')}</div><b>${esc(NAZVY[k] || k)}</b><span>${k}</span></div>`).join('');
+
+  // úlohy podľa druhu, za sebou s priebežným číslovaním
+  let poradie = 0, html = '';
+  for (const [kat, info] of Object.entries(KATEGORIE)) {
+    const ulohy = ULOHY.filter(u => u.c === kat);
+    html += `<h3><i style="background:${info.farba}"></i>${esc(info.nazov)} <small style="font:600 13px var(--body);color:var(--muted)">(${ulohy.length})</small></h3>`;
+    html += `<ol class="tasks" style="--start:${poradie}">` + ulohy.map(u => {
+      const text = typeof u.x === 'string'
+        ? `<p class="x">${esc(tvar(u.x))}</p>`
+        : Object.entries(u.x).map(([v, t]) => `<p class="x"><span class="vek">${VEK[v]}:</span> ${esc(tvar(t))}</p>`).join('');
+      const tags = [
+        `<span>vek ${[...u.a].map(v => VEK[v]).join(', ')}</span>`,
+        u.d && `<span class="d">${datum(u.d)}</span>`,
+        u.od && `<span class="d">${datum(u.od)} – ${datum(u.do)}</span>`,
+        u.n && `<span>${u.n >= 60 ? u.n / 60 + ' h' : u.n + ' min'}</span>`,
+        u.w && '<span>víkend</span>', u.o && '<span>vonku</span>', u.e && '<span>s dospelým</span>',
+        u.k && '<span>stojí peniaze</span>', u.r && '<span>náboženská</span>',
+        u.p && `<span>pripraviť: ${esc(u.p)}</span>`,
+      ].filter(Boolean).join('');
+      return `<li>${kresba(u.i || info.ikona, 'farba')}<div><div class="t">${esc(tvar(u.t))}</div>${text}<div class="tags">${tags}</div></div></li>`;
+    }).join('') + '</ol>';
+    poradie += ulohy.length;
+  }
+  $('#pocetUloh').textContent = `${ULOHY.length} úloh`;
+  $('#ulohy').innerHTML = html;
+
+  $('#specialne').innerHTML = [
+    `<li><b>Adventné nedele</b> – ${esc(SPECIALNE.nedela.x.replace('{n}', '1.–4.'))} <em>(ak na nedeľu padne sviatok, pridá sa ako riadok navyše)</em></li>`,
+    `<li><b>${esc(SPECIALNE.posledna.t)}</b> – ${esc(SPECIALNE.posledna.x)} <em>(posledné okienko, dá sa vypnúť)</em></li>`,
+  ].join('');
+  $('#pocetHad').textContent = `${HADANKY.length}`;
+  $('#hadanky').innerHTML = HADANKY.map(h => `<li>${esc(h.q)} <em>– ${esc(h.o)} (vek ${[...h.a].map(v => VEK[v]).join(', ')})</em></li>`).join('');
+  $('#pocetVyz').textContent = `${VYZVY.length}`;
+  $('#vyzvy').innerHTML = VYZVY.map(v => `<li>${esc(v)}</li>`).join('');
+</script>
+</body>
+</html>

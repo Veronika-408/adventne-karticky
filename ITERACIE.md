@@ -67,3 +67,5 @@ vyblednutá farebná verzia, nedá sa nič upraviť ani zapamätať.
 - Každá kartička v sade má iný obrázok: pribudlo 11 kresieb (šiška, cukrová palička, rukavica, čiapka,
   lampáš, mesiac, kapor, jablko, orech, cezmína, list), spolu 33. Ak je obrázok úlohy už použitý,
   vyberie sa príbuzný (sviečka → lampáš, darček → mapa…). Oprava „4.. adventná nedeľa“.
+- List Ježiškovi a Moje želanie padnú len do 7. 12. (pole od/do v data.js).
+- Nová strana prehlad.html: všetky obrázky farebne aj čiernobielo a všetky úlohy za sebou.

@@ -3,7 +3,8 @@
 Generátor adventných kartičiek pre deti na tlač. Každý deň adventu jedna úloha:
 dobrý skutok, tvorenie, pečenie, výlet, tradícia, pesnička alebo hra.
 
-**Vyskúšaj:** https://veronika-408.github.io/adventne-karticky/
+**Vyskúšaj:** https://veronika-408.github.io/adventne-karticky/  
+**Všetky obrázky a úlohy na jednej strane:** https://veronika-408.github.io/adventne-karticky/prehlad.html
 
 ## Čo vie
 - slovenčina aj angličtina (prepínač SK / EN vpravo hore)

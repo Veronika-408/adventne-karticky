@@ -2,7 +2,7 @@
    c = kategória, a = vekové skupiny (m = 3–5, s = 6–8, v = 9–12)
    t = nadpis, x = text (reťazec alebo {m:…, s:…, v:…} podľa veku)
    {tvar pre chlapca|tvar pre dievča}
-   i = ilustrácia, d = pevný dátum MM-DD, w = hodí sa na víkend, o = vonku,
+   i = ilustrácia, d = pevný dátum MM-DD, od/do = úloha patrí len do tohto obdobia (MM-DD), w = hodí sa na víkend, o = vonku,
    r = náboženská tradícia, k = stojí peniaze, n = minúty, p = materiál, e = s dospelým */
 
 const KATEGORIE = {
@@ -40,7 +40,7 @@ const ULOHY = [
   { c:'tvorenie', a:'msv', t:'Snehová vločka', x:{ m:'Rodič poskladá papier a vystrihne zúbky, ty vločku rozložíš a nalepíš na okno.', s:'Vystrihni z poskladaného papiera snehovú vločku a nalep ju na okno.', v:'Vystrihni aspoň tri rôzne snehové vločky a vyzdob nimi celé okno.' }, n:15, i:'vlocka', p:'biely papier, nožnice' },
   { c:'tvorenie', a:'msv', t:'Vianočné prianie', x:'Nakresli vianočné prianie pre kamarátku alebo kamaráta.', n:15, i:'hviezda' },
   { c:'tvorenie', a:'msv', t:'Papierová reťaz', x:'Vyrob reťaz z papierových krúžkov a ozdob ňou izbu.', n:25, i:'ozdoba', p:'pásiky farebného papiera, lepidlo' },
-  { c:'tvorenie', a:'msv', t:'Moje želanie', x:'Nakresli, čo by si si {želal|želala} na Vianoce. Rodičia obrázok pošlú Ježiškovi.', n:20, i:'snehuliak' },
+  { c:'tvorenie', a:'msv', t:'Moje želanie', x:'Nakresli, čo by si si {želal|želala} na Vianoce. Rodičia obrázok pošlú Ježiškovi.', od:'11-20', do:'12-07', n:20, i:'snehuliak' },
   { c:'tvorenie', a:'msv', t:'Trblietavé šišky', x:'Natri šišky farbou alebo ich posyp trblietkami a urob z nich vianočnú dekoráciu.', n:20, i:'stromcek', p:'šišky, farby, trblietky' },
   { c:'tvorenie', a:'sv',  t:'Pozdrav pre starkých', x:'Vyrob vianočný pozdrav pre starých rodičov a pošlite ho poštou.', n:25, i:'zvoncek', p:'výkres, pastelky, obálka, známka' },
   { c:'tvorenie', a:'msv', t:'Baliaci papier', x:'Vyrob vlastný baliaci papier: opečiatkuj obyčajný papier zemiakovou pečiatkou.', n:25, i:'darcek', p:'zemiak, farby, veľký papier', e:1 },
@@ -91,7 +91,7 @@ const ULOHY = [
   { c:'citanie', a:'v',   t:'Čítam nahlas', x:'Prečítaj mladšiemu súrodencovi alebo rodičom vianočný príbeh nahlas.', n:20, i:'kniha' },
   { c:'citanie', a:'msv', t:'Naša rozprávka', x:'Vymyslite spolu rozprávku o snehuliakovi, ktorý sa bál zimy.', n:15, i:'snehuliak' },
   { c:'citanie', a:'msv', t:'Rodinné kino', x:'Pozrite si spolu vianočnú rozprávku – s dekou a popcornom.', n:90, i:'hviezda', w:1 },
-  { c:'citanie', a:'sv',  t:'List Ježiškovi', x:'Napíš list Ježiškovi – nielen o darčekoch, ale aj o tom, čo sa ti tento rok podarilo.', n:25, i:'anjel' },
+  { c:'citanie', a:'sv',  t:'List Ježiškovi', x:'Napíš list Ježiškovi – nielen o darčekoch, ale aj o tom, čo sa ti tento rok podarilo.', od:'11-20', do:'12-07', n:25, i:'anjel' },
   { c:'citanie', a:'m',   t:'Hľadáme v knižke', x:'Prezeraj s rodičom obrázkovú knižku a nájdi na obrázkoch všetko vianočné.', n:15, i:'kniha' },
 
   // ---------- Pesničky a tanec ----------

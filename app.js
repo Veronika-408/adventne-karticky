@@ -31,6 +31,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const pad = n => String(n).padStart(2, '0');
 const mmdd = d => `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const jeVikend = d => d.getDay() === 0 || d.getDay() === 6;
+/* úlohy s obdobím (od/do), napr. list Ježiškovi len začiatkom decembra */
+const vObdobi = (u, d) => !u.od || (mmdd(d) >= u.od && mmdd(d) <= u.do);
 const kratkyDatum = d => T().datum(d);
 const kat = u => (u.c === 'vlastne' ? VLASTNA : KATEGORIE[u.c]);
 const nazovKat = c => c === 'vlastne' ? T().mojaUloha : JAZYK === 'en' ? (KATEGORIE_EN[c] || c) : (KATEGORIE[c] ? KATEGORIE[c].nazov : c);
@@ -173,7 +175,7 @@ function priradenie(n, veky, seed, klucSady) {
   const vhodne = vhodneUlohy(n, veky);
   const vlastne = vlastneUlohy(n.vlastne);
   const datumove = [...vlastne.filter(u => u.d), ...vhodne.filter(u => u.d)];
-  const volne = zamiesaj(vhodne.filter(u => !u.d), r);
+  const volne = zamiesaj(vhodne.filter(u => !u.d && !u.od), r);
   const vikendove = volne.filter(dlha), tyzdnove = volne.filter(u => !dlha(u));
   const pouzite = new Set();
   const tradicie = n.kategorie.includes('tradicie');
@@ -199,6 +201,12 @@ function priradenie(n, veky, seed, klucSady) {
   // vlastné úlohy bez dátumu padnú na náhodné voľné dni
   const volneDni = zamiesaj(dni.filter(d => !d.uloha), r);
   vlastne.filter(u => !u.d).forEach((u, j) => { if (volneDni[j]) volneDni[j].uloha = u; });
+
+  // úlohy s obdobím dostanú náhodný voľný deň v tom období (ak v ňom kalendár žiadny nemá, vynechajú sa)
+  for (const u of zamiesaj(vhodne.filter(v => !v.d && v.od), r)) {
+    const mozne = zamiesaj(dni.filter(d => !d.uloha && vObdobi(u, d.datum) && (jeVikend(d.datum) || !dlha(u))), r);
+    if (mozne[0]) { mozne[0].uloha = u; pouzite.add(u.id); }
+  }
 
   // vyvážené poradie: susedné dni nemajú rovnaký druh úlohy, ak sa to dá
   const vyber = (zoznam, zakazane) => zoznam.find(u => !pouzite.has(u.id) && !zakazane.has(u.c)) || zoznam.find(u => !pouzite.has(u.id));
@@ -301,7 +309,7 @@ function vymen(k, i) {
   const den = sada.dni[i];
   const veky = n.spolocne ? [...new Set(n.deti.map(d => d.vek))] : [sada.dieta.vek];
   const pouzite = new Set(sada.dni.map(d => d.uloha && d.uloha.id));
-  const kandidati = vhodneUlohy(n, veky).filter(u => !u.d && !pouzite.has(u.id));
+  const kandidati = vhodneUlohy(n, veky).filter(u => !u.d && !pouzite.has(u.id) && vObdobi(u, den.datum));
   const vhodni = kandidati.filter(u => jeVikend(den.datum) || !(u.w || (u.n || 0) > n.maxMin));
   const zoznam = vhodni.length ? vhodni : kandidati;
   if (!zoznam.length) return;
