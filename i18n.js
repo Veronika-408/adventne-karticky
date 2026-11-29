@@ -78,6 +78,7 @@ const UI_EN = {
   'aria.kod': 'Set code',
   'aria.lupa': 'Enlarged card',
   'aria.jazyk': 'Language',
+  credit: '<b>Created by <a class="li" href="https://www.linkedin.com/in/veronika-csiba/" target="_blank" rel="noopener noreferrer">Veronika Csiba<svg class="li-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"></rect><path d="M6.5 9.5h2.6V18H6.5zM7.8 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.7 9.5h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.8 0 3.3 1.8 3.3 4.2V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.6z" fill="#fff"></path></svg><span class="sr"> (LinkedIn profile, opens in a new tab)</span></a></b>, a maths teacher at Gymnázium Grösslingová in Bratislava, Slovakia.<br>Made together with Claude (AI by Anthropic). <a href="prehlad.html">All pictures and tasks on one page</a>',
 };
 
 const STR = {

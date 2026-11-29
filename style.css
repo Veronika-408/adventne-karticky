@@ -320,7 +320,7 @@ body:not(.viac-deti) .only-viac, body:not(.podpis-vlastny) .only-vlastny { displ
 @media print {
   body { background: #fff; }
   .app { display: block; }
-  .panel, .top, .info, .stats, .tools, .lupa, .lock-mark, .oznam { display: none !important; }
+  .panel, .top, .info, .stats, .tools, .lupa, .lock-mark, .oznam, .credit { display: none !important; }
   body.tlac-test .sheets { display: none !important; }
   body.tlac-test .test-wrap { display: block; }
   body.tlac-test .sheet.test { break-after: auto; }
@@ -354,6 +354,21 @@ body:not(.viac-deti) .only-viac, body:not(.podpis-vlastny) .only-vlastny { displ
   .oznam { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* pätička s autorkou (rovnaká ako na mo-web) */
+.credit { max-width: 210mm; margin: 2.5rem auto 0; padding: 1.4rem 0 2.5rem; border-top: 2px dashed var(--line);
+  display: flex; align-items: center; gap: 1rem; color: var(--muted); font-size: .92rem; }
+.credit p { margin: 0; min-width: 0; }
+.credit b { color: var(--ink); }
+.credit a { color: var(--accent); }
+.credit .li { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px;
+  text-decoration-thickness: 2px; display: inline-flex; align-items: center; gap: 6px; }
+.credit .li:hover { text-decoration-color: #0a66c2; }
+.li-icon { width: 18px; height: 18px; flex: 0 0 auto; }
+.li-icon rect { fill: #0a66c2; }
+.credit-mark { flex: 0 0 auto; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); font: 700 1.4rem/1 var(--display); border: 2px solid var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* prepínač jazyka */
 .seg.lang { flex: none; border-radius: 8px; }
