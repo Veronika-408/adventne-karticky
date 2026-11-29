@@ -75,7 +75,7 @@ const ULOHY = [
   { c:'tradicie', a:'sv',  t:'Ondrejský večer', x:'Podľa starého zvyku sa na Ondreja lialo olovo. Skúste liať vosk do studenej vody a hádajte, čo tvar pripomína.', d:'11-30', n:20, i:'svieca', e:1 },
   { c:'tradicie', a:'msv', t:'Barborka', x:'Daj do vázy s vodou halúzku čerešne. Ak rozkvitne do Vianoc, prinesie šťastie!', d:'12-04', n:10, i:'vetvicka' },
   { c:'tradicie', a:'msv', t:'Čižmička pre Mikuláša', x:'Vyčisti a vyleští si čižmičku a polož ju na okno pre Mikuláša.', d:'12-05', n:15, i:'cizma' },
-  { c:'tradicie', a:'msv', t:'Mikuláš je tu!', x:'Nauč sa krátku básničku alebo pesničku a zarecituj ju rodine.', d:'12-06', n:15, i:'cizma' },
+  { c:'tradicie', a:'msv', t:'Mikuláš je tu!', x:'Nauč sa krátku básničku alebo pesničku a zarecituj ju rodine.', d:'12-06', n:15, i:'palicka' },
   { c:'tradicie', a:'msv', t:'Lucia', x:'Na Luciu sa podľa tradície vymetali kúty husím pierkom. Pomôž upratať jeden kútik domu.', d:'12-13', n:15, i:'hviezda' },
   { c:'tradicie', a:'msv', t:'Najkratší deň', x:'Dnes je najkratší deň v roku. Zapáľte večer sviečky a porozprávajte sa pri nich.', d:'12-21', n:20, i:'svieca' },
   { c:'tradicie', a:'msv', t:'Štedrý deň', x:'Pomôž prestrieť sviatočný stôl a daj každému pod tanier šupinku z kapra pre šťastie.', d:'12-24', n:20, i:'stromcek' },

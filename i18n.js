@@ -89,7 +89,7 @@ const STR = {
     mojaUloha: 'Moja úloha',
     doVianoc: n => n === 0 ? 'dnes je Štedrý deň!' : n === 1 ? 'zajtra sú Vianoce!' : `do Vianoc ešte ${n} ${n < 5 ? 'dni' : 'dní'}`,
     adventNavyse: k => `Večer zapáľte ${k}. sviečku na adventnom venci.`,
-    poradie: k => `${k}.`,
+    poradie: k => String(k), // šablóna v data.js už bodku má: '{n}. adventná nedeľa'
     ziadnaUloha: 'Vyber aspoň jeden druh úloh',
     sDospelym: 's dospelým',
     cas: m => m >= 60 ? `${String(m / 60).replace('.', ',')} h` : `${m} min`,

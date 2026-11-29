@@ -233,7 +233,57 @@ function priradenie(n, veky, seed, klucSady) {
     const u = vsetky.find(v => v.id === id);
     if (u) den.uloha = u;
   }
+  priradObrazky(dni);
   return dni;
+}
+
+/* Obrázky, ktoré sa k danému druhu úlohy hodia (v poradí, v akom sa skúšajú) */
+const SUVISIACE = {
+  skutok: ['srdce', 'darcek', 'list', 'rukavica', 'hrncek', 'cezmina'],
+  tvorenie: ['hviezda', 'ozdoba', 'vlocka', 'siska', 'anjel', 'palicka'],
+  kuchyna: ['medovnik', 'hrncek', 'jablko', 'orech', 'palicka', 'kapor'],
+  von: ['sane', 'snehuliak', 'ciapka', 'rukavica', 'siska', 'lampas'],
+  tradicie: ['veniec', 'svieca', 'kapor', 'jablko', 'orech', 'cizma', 'vetvicka', 'lampas', 'cezmina'],
+  citanie: ['kniha', 'list', 'mesiac', 'lampas', 'anjel'],
+  hudba: ['nota', 'zvoncek', 'cezmina'],
+  hry: ['darcek', 'mapa', 'palicka', 'hviezda'],
+  rodina: ['hrncek', 'domcek', 'svieca', 'mesiac'],
+  zvieratka: ['vtacik', 'siska', 'cezmina', 'jablko'],
+  vlastne: ['srdce', 'hviezda', 'list'],
+};
+
+/* Keď je obrázok úlohy už použitý, skúsia sa najprv tieto príbuzné */
+const PODOBNE = {
+  svieca: ['lampas', 'veniec', 'mesiac'], darcek: ['mapa', 'palicka', 'ozdoba', 'list'],
+  srdce: ['list', 'cezmina', 'rukavica', 'hrncek'], hviezda: ['mesiac', 'vlocka', 'ozdoba'],
+  nota: ['zvoncek', 'cezmina'], zvoncek: ['nota', 'ozdoba'], stromcek: ['siska', 'ozdoba', 'cezmina'],
+  sane: ['ciapka', 'rukavica', 'snehuliak'], snehuliak: ['ciapka', 'rukavica', 'vlocka', 'sane'],
+  medovnik: ['palicka', 'orech', 'jablko'], hrncek: ['medovnik', 'orech', 'list'], kniha: ['list', 'mesiac', 'lampas'],
+  vtacik: ['siska', 'cezmina', 'jablko'], ozdoba: ['hviezda', 'stromcek', 'zvoncek'], domcek: ['lampas', 'mesiac', 'svieca'],
+  cizma: ['palicka', 'darcek'], anjel: ['hviezda', 'zvoncek'], veniec: ['svieca', 'cezmina'], vlocka: ['snehuliak', 'ciapka'],
+  mapa: ['darcek'], vetvicka: ['jablko', 'cezmina'], skriatok: ['darcek', 'ciapka'],
+};
+
+/* Každá kartička v sade dostane iný obrázok (kým ich stačí).
+   Sviatky a špeciálne okienka si vyberajú prvé, potom ostatné dni podľa poradia. */
+function priradObrazky(dni) {
+  const pouzite = new Set();
+  const vlastny = d => d.uloha ? (d.uloha.i || kat(d.uloha).ikona) : null;
+  const prednostne = d => d.uloha && (d.uloha.d || d.uloha.id === 'nedela' || d.uloha.id === 'posledna');
+  const poradie = [...dni.filter(prednostne), ...dni.filter(d => !prednostne(d))];
+  const zvysne = [];
+  for (const d of poradie) {
+    const v = vlastny(d);
+    if (v && !pouzite.has(v)) { d.ikona = v; pouzite.add(v); } else zvysne.push(d);
+  }
+  const vsetky = Object.keys(KRESBY);
+  for (const d of zvysne) {
+    if (!d.uloha) continue;
+    const kandidati = [...(PODOBNE[vlastny(d)] || []), ...(SUVISIACE[d.uloha.c] || []), ...vsetky];
+    const volny = kandidati.find(k => KRESBY[k] && !pouzite.has(k));
+    d.ikona = volny || vlastny(d); // pri viac ako 33 dňoch sa už opakujú
+    pouzite.add(d.ikona);
+  }
 }
 
 function vytvorSady(n) {
@@ -310,7 +360,7 @@ function karta(den, sada, n) {
       <div class="text" contenteditable="${jeDotyk() ? 'false' : 'true'}" spellcheck="false" data-f="x" data-o="${esc(povText)}">${esc(text)}</div>
       ${hviezdy}${navyse}
     </div>
-    <div class="art">${u ? kresba(u.i || kat(u).ikona, n.tlac) : ''}${cb && u ? `<span class="color-me">${t.vymalujMa}</span>` : ''}${n.splnene ? `<span class="done">${t.splnene}</span>` : ''}</div>
+    <div class="art">${u ? kresba(den.ikona || u.i || kat(u).ikona, n.tlac) : ''}${cb && u ? `<span class="color-me">${t.vymalujMa}</span>` : ''}${n.splnene ? `<span class="done">${t.splnene}</span>` : ''}</div>
     ${pata.length ? `<div class="foot one">${pata.join('')}</div>` : ''}
     <div class="tools">
       ${pohyblive(u) ? `<button type="button" class="drag" draggable="true" data-tahaj="${k}:${den.i}" title="${t.presunTitle}" aria-label="${t.presun}">⇄</button>` : ''}

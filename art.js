@@ -205,6 +205,78 @@ const KRESBY = {
     <path d="M70 30 L80 40 M80 30 L70 40" fill="none" stroke="${L('r')}" stroke-width="4"/>
     <polygon points="22,36 30,50 14,50" fill="${F('g')}"/>
     <rect x="20.5" y="50" width="3" height="5" fill="${F('br')}"/>`,
+
+  /* ---- ďalšie kresby, aby mala každá z 24 kartičiek iný obrázok ---- */
+  siska: (F, L) => `
+    <path d="M50 24 C44 14 30 10 22 16 C32 18 40 22 50 24 Z M50 24 C56 14 70 10 78 16 C68 18 60 22 50 24 Z" fill="${F('g')}"/>
+    <path d="M50 22 C70 24 78 46 72 64 C66 82 56 90 50 90 C44 90 34 82 28 64 C22 46 30 24 50 22 Z" fill="${F('br')}"/>
+    <path d="M36 38 Q43 45 50 38 Q57 45 64 38 M30 52 Q37 60 44 52 Q50 60 56 52 Q63 60 70 52 M32 66 Q39 74 46 66 Q52 74 58 66 Q64 74 68 66 M40 79 Q45 85 50 79 Q55 85 60 79" fill="none" stroke-width="1.6"/>`,
+
+  palicka: (F, L) => `
+    <path d="M60 90 L60 36 C60 16 34 16 34 34" fill="none" stroke="${L('k')}" stroke-width="17"/>
+    <path d="M60 90 L60 36 C60 16 34 16 34 34" fill="none" stroke="${F('w')}" stroke-width="12.5"/>
+    <path d="M60 90 L60 36 C60 16 34 16 34 34" fill="none" stroke="${L('r')}" stroke-width="12.5" stroke-dasharray="6 7" stroke-linecap="butt"/>
+    <path d="M70 70 Q78 66 80 58 Q86 66 80 74 Z" fill="${F('g')}"/>
+    <circle cx="72" cy="76" r="4" fill="${F('r')}"/>`,
+
+  rukavica: (F, L) => `
+    <path d="M32 70 L28 40 C26 22 44 14 56 18 C68 22 68 34 66 44 L72 40 C80 36 88 44 82 52 L68 70 Z" fill="${F('r')}"/>
+    <rect x="28" y="66" width="44" height="18" rx="5" fill="${F('w')}"/>
+    <path d="M42 34 L46 38 M46 34 L42 38 M44 32 L44 40 M54 50 L58 54 M58 50 L54 54 M56 48 L56 56" fill="none" stroke="${L('w')}" stroke-width="2"/>
+    <path d="M36 72 L36 78 M44 72 L44 78 M52 72 L52 78 M60 72 L60 78" fill="none" stroke-width="1.4"/>`,
+
+  ciapka: (F, L) => `
+    <circle cx="50" cy="20" r="9" fill="${F('w')}"/>
+    <path d="M22 70 C22 42 34 27 50 27 C66 27 78 42 78 70 Z" fill="${F('r')}"/>
+    <path d="M30 46 Q50 40 70 46 M25 58 Q50 52 75 58" fill="none" stroke="${L('w')}" stroke-width="3"/>
+    <rect x="18" y="66" width="64" height="16" rx="6" fill="${F('w')}"/>
+    <path d="M28 70 L28 78 M38 70 L38 78 M48 70 L48 78 M58 70 L58 78 M68 70 L68 78" fill="none" stroke-width="1.4"/>`,
+
+  lampas: (F, L) => `
+    <path d="M43 16 Q50 6 57 16" fill="none" stroke-width="3"/>
+    <path d="M36 26 L64 26 L57 15 L43 15 Z" fill="${F('rd')}"/>
+    <rect x="34" y="26" width="32" height="46" rx="3" fill="${F('y')}"/>
+    <rect x="40" y="32" width="20" height="34" rx="2" fill="${F('cr')}"/>
+    <rect x="46" y="50" width="8" height="14" fill="${F('w')}"/>
+    <path d="M50 38 Q56 45 50 50 Q44 45 50 38 Z" fill="${F('o')}"/>
+    <rect x="30" y="72" width="40" height="10" rx="2" fill="${F('rd')}"/>`,
+
+  mesiac: (F, L) => `
+    <path d="M60 14 C38 16 26 36 28 56 C30 76 48 88 70 84 C52 78 44 62 46 46 C48 32 54 22 60 14 Z" fill="${F('y')}"/>
+    <polygon transform="translate(74 34) scale(0.24) translate(-50 -50)" points="50,12 59.4,38 87,39.5 65.2,56.5 73,84 50,68 27,84 34.8,56.5 13,39.5 40.6,38" fill="${F('y')}"/>
+    <polygon transform="translate(72 64) scale(0.15) translate(-50 -50)" points="50,12 59.4,38 87,39.5 65.2,56.5 73,84 50,68 27,84 34.8,56.5 13,39.5 40.6,38" fill="${F('y')}"/>
+    <path d="M84 16 L84 22 M81 19 L87 19" fill="none"/>`,
+
+  kapor: (F, L) => `
+    <path d="M44 34 Q52 22 62 34 Z" fill="${F('b')}"/>
+    <path d="M16 50 C28 30 62 28 76 46 L90 32 L88 68 L76 54 C62 72 28 70 16 50 Z" fill="${F('bl')}"/>
+    <path d="M40 41 q5 9 0 18 M50 39 q5 11 0 22 M60 41 q5 9 0 18" fill="none" stroke-width="1.5"/>
+    <path d="M44 66 Q50 76 56 66 Z" fill="${F('b')}"/>
+    <circle cx="27" cy="47" r="2.4" fill="${PALETA.k}" stroke="none"/>`,
+
+  jablko: (F, L) => `
+    <path d="M50 30 Q50 20 54 13" fill="none" stroke="${L('br')}" stroke-width="3"/>
+    <path d="M54 22 Q66 10 74 19 Q63 28 54 22 Z" fill="${F('g')}"/>
+    <path d="M50 30 C38 20 18 26 20 48 C22 72 38 86 50 80 C62 86 78 72 80 48 C82 26 62 20 50 30 Z" fill="${F('r')}"/>
+    <path d="M31 46 Q32 37 40 34" fill="none" stroke="${L('w')}" stroke-width="3"/>`,
+
+  orech: (F, L) => `
+    <path d="M50 16 C30 16 20 33 22 52 C24 72 38 85 50 85 C62 85 76 72 78 52 C80 33 70 16 50 16 Z" fill="${F('br')}"/>
+    <path d="M50 16 L50 85" fill="none"/>
+    <path d="M34 34 q7 5 4 11 q-6 5 -2 13 M66 34 q-7 5 -4 11 q6 5 2 13 M40 68 q5 4 2 9 M60 68 q-5 4 -2 9" fill="none" stroke-width="1.5"/>`,
+
+  cezmina: (F, L) => `
+    <path d="M50 54 L28 30 L25 40 L16 37 L19 48 L10 51 L21 58 L35 59 Z" fill="${F('g')}"/>
+    <path d="M50 54 L72 30 L75 40 L84 37 L81 48 L90 51 L79 58 L65 59 Z" fill="${F('g')}"/>
+    <path d="M50 54 L22 44 M50 54 L78 44" fill="none" stroke-width="1.4"/>
+    <circle cx="43" cy="62" r="7" fill="${F('r')}"/><circle cx="57" cy="62" r="7" fill="${F('r')}"/><circle cx="50" cy="72" r="7" fill="${F('r')}"/>`,
+
+  list: (F, L) => `
+    <rect x="15" y="28" width="70" height="48" rx="3" fill="${F('cr')}"/>
+    <path d="M15 30 L50 57 L85 30" fill="none"/>
+    <path d="M15 76 L42 52 M85 76 L58 52" fill="none" stroke-width="1.4"/>
+    <rect x="68" y="33" width="12" height="14" fill="${F('b')}"/>
+    <path d="M50 64 C44 59 44 54 47 53 C49 53 50 55 50 56 C50 55 51 53 53 53 C56 54 56 59 50 64 Z" fill="${F('r')}"/>`,
 };
 
 /* Vykreslí ilustráciu. rezim: 'farba' alebo 'cb' (čiernobiela omaľovánka) */

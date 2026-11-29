@@ -64,3 +64,6 @@ vyblednutá farebná verzia, nedá sa nič upraviť ani zapamätať.
 - Text úlohy je v strede kartičky a je väčší; obrázok je menší pod ním a zmenší sa, keď text potrebuje viac miesta.
 - Prepínač jazyka SK / EN: celé ovládanie, kartičky, hádanky, výzvy, strana pre rodiča, rady k tlači
   aj skúšobná strana. Rovnaký kód sady dá v oboch jazykoch rovnaké úlohy.
+- Každá kartička v sade má iný obrázok: pribudlo 11 kresieb (šiška, cukrová palička, rukavica, čiapka,
+  lampáš, mesiac, kapor, jablko, orech, cezmína, list), spolu 33. Ak je obrázok úlohy už použitý,
+  vyberie sa príbuzný (sviečka → lampáš, darček → mapa…). Oprava „4.. adventná nedeľa“.
