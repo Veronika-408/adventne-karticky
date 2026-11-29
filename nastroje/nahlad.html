@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Náhľad pre sociálne siete</title>
+<!-- Zdroj obrázka nahlad.png (1200 × 627) pre náhľad odkazu na LinkedIne, Facebooku…
+     Vyrobí sa príkazom v nastroje/README alebo:
+     chrome --headless --window-size=1200,627 --screenshot=nahlad.png nastroje/nahlad.html -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+  :root { --ink: #1d3329; --muted: #5b6b64; --accent: #b8323a; --bg: #eef2ef; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 627px; overflow: hidden; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Nunito', sans-serif; position: relative; }
+  /* jemné vločky v pozadí */
+  .bgflake { position: absolute; width: 70px; opacity: .13; }
+  .bgflake svg { width: 100%; height: auto; }
+
+  .left { position: absolute; left: 60px; top: 0; bottom: 0; width: 430px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+  .kicker { font: 800 18px/1 'Nunito'; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  h1 { font: 700 68px/0.98 'Baloo 2', sans-serif; color: var(--accent); margin: 0; }
+  .lead { font: 700 24px/1.3 'Nunito'; margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chips span { font: 800 15px/1 'Nunito'; padding: 8px 12px; border-radius: 99px; background: #fff; border: 2px solid var(--ink); }
+  .url { font: 700 18px 'Nunito'; color: var(--muted); }
+
+  .cards { position: absolute; right: 30px; top: 0; width: 680px; height: 627px; }
+  .card { position: absolute; width: 222px; height: 312px; background: #fff; border-radius: 16px; padding: 16px;
+    box-shadow: 0 14px 30px rgba(29,51,41,.18); display: flex; flex-direction: column; }
+  .card .frame { position: absolute; inset: 9px; border: 3px solid var(--c); border-radius: 12px; background: color-mix(in srgb, var(--c) 7%, white); }
+  .card > *:not(.frame) { position: relative; }
+  .top { display: flex; align-items: center; gap: 12px; padding: 6px 6px 0; }
+  .num { width: 48px; height: 48px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font: 700 30px/1 'Baloo 2'; }
+  .date { font: 800 18px/1.1 'Nunito'; } .date small { display: block; color: #777; font-weight: 700; font-size: 14px; }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 0 8px; }
+  .t { font: 700 22px/1.05 'Baloo 2'; color: var(--c); }
+  .x { font: 700 14.5px/1.3 'Nunito'; color: #222; }
+  .art { height: 84px; display: grid; place-items: center; }
+  .art svg { height: 100%; width: auto; }
+  .c1 { left: 6px; top: 190px; transform: rotate(-6deg); }
+  .c2 { left: 228px; top: 110px; transform: rotate(2deg); z-index: 2; }
+  .c3 { left: 450px; top: 170px; transform: rotate(7deg); }
+  .c3.bw .num { background: #fff; color: #1a1a1a; border: 3px solid #1a1a1a; }
+  .c3.bw .frame { background: #fff; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="kicker">Na každý deň adventu</div>
+    <h1>Adventné kartičky</h1>
+    <p class="lead">Jedna úloha pre dieťa na každý deň. Vyplň tri veci, vytlač a advent môže začať.</p>
+    <div class="chips"><span>3 – 12 rokov</span><span>farebne aj na vymaľovanie</span><span>zadarmo</span></div>
+    <div class="url">veronika-408.github.io/adventne-karticky</div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div id="bg"></div>
+<script src="../data.js"></script>
+<script src="../art.js"></script>
+<script>
+  const karty = [
+    { c: '#2f6b3a', n: 4, d: '4. 12.', dn: 'piatok', t: 'Barborka', x: 'Daj do vázy halúzku čerešne. Ak rozkvitne do Vianoc, prinesie šťastie!', i: 'vetvicka', m: 'farba' },
+    { c: '#9a5b2e', n: 12, d: '12. 12.', dn: 'sobota', t: 'Pečieme medovníky!', x: 'Vykrajuj tvary a ukladaj ich na plech.', i: 'medovnik', m: 'farba' },
+    { c: '#1a1a1a', n: 6, d: '6. 12.', dn: 'nedeľa', t: 'Mikuláš je tu!', x: 'Nauč sa krátku básničku a zarecituj ju rodine.', i: 'cizma', m: 'cb' },
+  ];
+  document.getElementById('cards').innerHTML = karty.map((k, j) => `
+    <div class="card c${j + 1} ${k.m === 'cb' ? 'bw' : ''}" style="--c:${k.c}">
+      <div class="frame"></div>
+      <div class="top"><div class="num">${k.n}</div><div class="date">${k.d}<small>${k.dn}</small></div></div>
+      <div class="body"><div class="t">${k.t}</div><div class="x">${k.x}</div></div>
+      <div class="art">${kresba(k.i, k.m)}</div>
+    </div>`).join('');
+  const pozicie = [[560, 18], [1120, 40], [600, 560], [40, 560], [1140, 520], [500, 300]];
+  document.getElementById('bg').innerHTML = pozicie.map(([x, y]) => `<div class="bgflake" style="left:${x}px;top:${y}px">${kresba('vlocka', 'farba')}</div>`).join('');
+</script>
+</body>
+</html>
