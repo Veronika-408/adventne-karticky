@@ -683,6 +683,13 @@ function init() {
     document.body.classList.add('tlac-test');
     window.print();
   });
+  // počítadlo GoatCounter: každé otvorenie tlače (tlačidlo aj Ctrl+P) ako udalosť
+  window.addEventListener('beforeprint', () => {
+    try {
+      const test = document.body.classList.contains('tlac-test');
+      window.goatcounter?.count?.({ path: test ? 'tlac-skusobna-strana' : 'tlac-karticiek', title: test ? 'Tlač skúšobnej strany' : 'Tlač kartičiek', event: true });
+    } catch (e) { /* počítadlo nie je dostupné */ }
+  });
   window.addEventListener('afterprint', () => document.body.classList.remove('tlac-test'));
   $('#export').addEventListener('click', exportuj);
   $('#import').addEventListener('click', () => $('#importSubor').click());

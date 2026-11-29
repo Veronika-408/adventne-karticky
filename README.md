@@ -26,3 +26,7 @@ Stiahni repozitár a otvor `index.html` v prehliadači. Nič netreba inštalova�
 - `i18n.js` – preklady ovládania a textov na kartičkách
 - `art.js` – ilustrácie ako SVG
 - `NAVRH.md`, `ITERACIE.md` – návrh a postup vývoja, staršie verzie sú v `verzie/`
+
+## Návštevnosť
+GoatCounter (bez cookies): https://veronika408.goatcounter.com – návštevy stránky a udalosti
+`tlac-karticiek` (otvorenie tlače) a `tlac-skusobna-strana`.
