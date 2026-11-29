@@ -356,7 +356,7 @@ body:not(.viac-deti) .only-viac, body:not(.podpis-vlastny) .only-vlastny { displ
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 /* pätička s autorkou (rovnaká ako na mo-web) */
-.credit { max-width: 210mm; margin: 2.5rem auto 0; padding: 1.4rem 0 2.5rem; border-top: 2px dashed var(--line);
+.credit { max-width: 210mm; margin: 2px 0 0; padding: 14px 0 0; border-top: 2px dashed var(--line);
   display: flex; align-items: center; gap: 1rem; color: var(--muted); font-size: .92rem; }
 .credit p { margin: 0; min-width: 0; }
 .credit b { color: var(--ink); }
