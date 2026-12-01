@@ -316,7 +316,10 @@ body:not(.viac-deti) .only-viac, body:not(.podpis-vlastny) .only-vlastny { displ
 .bw .art { flex-basis: calc(26mm * var(--s)); }
 .color-me { position: absolute; bottom: calc(1.5mm * var(--s)); font: 600 calc(7pt * var(--s))/1 var(--display); color: #777; transform: rotate(-8deg); }
 
-@page { size: A4; margin: 0; }
+/* Tlač: okraje strany robí tlačiareň/prehliadač. Hárok je menší ako A4 (190 × 262 mm),
+   aby sa zmestil aj tam, kde prehliadač pridá vlastné okraje s adresou a dátumom
+   (Safari na iPhone ich vypnúť nedovolí). Kartička sa nikdy nerozdelí na dve strany. */
+@page { size: A4; margin: 10mm; }
 @media print {
   body { background: #fff; }
   .app { display: block; }
@@ -324,10 +327,17 @@ body:not(.viac-deti) .only-viac, body:not(.podpis-vlastny) .only-vlastny { displ
   body.tlac-test .sheets { display: none !important; }
   body.tlac-test .test-wrap { display: block; }
   body.tlac-test .sheet.test { break-after: auto; }
-  .preview { padding: 0; }
-  .sheets { gap: 0; zoom: 1 !important; }
-  .sheet { box-shadow: none; break-after: page; height: 296.5mm; overflow: hidden; }
-  .sheet:last-child { break-after: auto; }
+  .preview { padding: 0 !important; }
+  .sheets { gap: 0; zoom: 1 !important; display: block; }
+  .sheet { box-shadow: none; width: 190mm; height: 262mm; padding: 0; margin: 0 auto; overflow: hidden;
+    break-after: page; break-inside: avoid; page-break-after: always; page-break-inside: avoid; }
+  .sheet:last-child { break-after: auto; page-break-after: auto; }
+  .card { break-inside: avoid; page-break-inside: avoid; }
+  .sheet.parent { padding: 0; }
+  .sheet.labels { padding: 0; gap: 2mm; }
+  .sheet.labels .label-circle { width: 40mm; height: 40mm; }
+  .sheet.test { padding: 8mm; }
+  .test-frame { inset: 0; }
   [contenteditable] { background: none !important; outline: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

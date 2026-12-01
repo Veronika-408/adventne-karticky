@@ -121,7 +121,7 @@ const STR = {
       'Ak nevieš, aké okraje tlačiareň zvládne, vytlač najprv <b>skúšobnú stranu</b>.',
     ],
     test: {
-      ramik: 'Ak vidíš celý tento rámik (5 mm od okraja), kartičky sa vytlačia celé.',
+      ramik: 'Ak vidíš celý tento rámik aj s rohmi, kartičky sa vytlačia celé.',
       nadpis: 'Skúšobná strana',
       pravitko: 'Pravítko musí mať presne 10 cm. Ak je kratšie, v okne tlače nastav mierku 100 %.',
       farby: 'Farby', sive: 'Odtiene sivej',
@@ -176,7 +176,7 @@ const STR = {
       'If you’re not sure what margins your printer can handle, print a <b>test page</b> first.',
     ],
     test: {
-      ramik: 'If you can see this whole frame (5 mm from the edge), the cards will print in full.',
+      ramik: 'If you can see this whole frame including its corners, the cards will print in full.',
       nadpis: 'Test page',
       pravitko: 'The ruler must be exactly 10 cm long. If it is shorter, set the scale to 100 % in the print dialog.',
       farby: 'Colours', sive: 'Shades of grey',
